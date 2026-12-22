@@ -17,7 +17,8 @@ data = {
 }
 
 df = pd.DataFrame(data)
-st.dataframe(df)
+with st.expander("See training data"):
+    st.dataframe(df)
 
 X = df[['salary', 'food', 'transport', 'data']]
 y = df['days']
@@ -29,6 +30,8 @@ model.fit(X_train, y_train)
 
 mae = mean_absolute_error(y_test, model.predict(X_test))
 st.write("MAE:", round(mae, 2), "days")
+
+currency = st.selectbox("Currency", ["₦", "$", "£", "€", "KSh", "GH₵"])
 
 salary = st.slider("Monthly Salary (₦)", 30000, 200000, 100000, step=5000)
 food = st.slider("Daily Food Spend (₦)", 500, 5000, 2000, step=100)
