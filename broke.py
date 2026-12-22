@@ -44,7 +44,7 @@ if st.button("Forecast"):
     if result >= 25:
         st.success(f"✅ Your salary will last about {result} days. You are safe!")
     elif result >= 15:
-        st.warning(f"⚠️ Your salary will last about {result} days. Spend wisely")
+        st.warning(f"⚠️ Your salary will last about {result} days. Spend wisely!")
     else:
         st.error(f"💀 Broke in about {result} days. You are COOKED!!!")
     
