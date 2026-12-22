@@ -4,7 +4,7 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 
-st.title("💸 Broke Forecast: Salary Survival Predictor")
+st.title("🚧 Broke Forecast: Salary Survival Predictor")
 st.caption("Forecasting how many days your salary will last")
 
 # X = [salary, daily_spend, transport_per_day, data_per_week]
@@ -44,8 +44,8 @@ if st.button("Forecast"):
     if result >= 25:
         st.success(f"✅ Your salary will last about {result} days. You are safe!")
     elif result >= 15:
-        st.warning(f"⚠️ Your salary will last about {result} days. Manage well o")
+        st.warning(f"⚠️ Your salary will last about {result} days. Spend wisely")
     else:
-        st.error(f"❌ Broke in about {result} days. Danger zone!")
+        st.error(f"💀 Broke in about {result} days. You are COOKED!!!")
     
     st.write(f"📅 You will be broke by **{broke_date.strftime('%A, %d %B %Y')}**")
