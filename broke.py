@@ -17,6 +17,7 @@ data = {
 }
 
 df = pd.DataFrame(data)
+df['data'] = df['data'] / 7
 with st.expander("See training data"):
     st.dataframe(df)
 
@@ -39,7 +40,7 @@ transport = st.slider("Transport Per Day (₦)", 0, 3000, 500, step=100)
 data_per_week = st.slider("Data Per Week (₦)", 500, 7000, 7000, step=500)
 
 if st.button("Predict"):
-    days = int(round(model.predict([[salary, food, transport, data_per_week]])[0]))
+    days = int(round(model.predict([[salary, food, transport, data_per_week / 7]])[0]))
     broke_date = date.today() + timedelta(days=days)
     st.success(f"✅You will be broke in {days} days")
     st.write("💀Broke date:", broke_date.strftime("%A, %d %B %Y"))
