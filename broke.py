@@ -32,6 +32,8 @@ model.fit(X_train, y_train)
 mae = mean_absolute_error(y_test, model.predict(X_test))
 st.write("MAE:", round(mae, 2), "days")
 
+model.fit(X, y)
+
 currency = st.selectbox("Currency", ["₦", "$", "£", "€", "KSh", "GH₵"])
 
 salary = st.slider("Monthly Salary (₦)", 30000, 200000, 100000, step=5000)
