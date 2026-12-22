@@ -35,10 +35,10 @@ model.fit(X, y)
 
 currency = st.selectbox("Currency", ["₦", "$", "£", "€", "KSh", "GH₵"])
 
-salary = st.slider("Monthly Salary (₦)", 30000, 200000, 100000, step=5000)
-food = st.slider("Daily Food Spend (₦)", 500, 5000, 2000, step=100)
-transport = st.slider("Transport Per Day (₦)", 0, 3000, 500, step=100)
-data_per_week = st.slider("Data Per Week (₦)", 500, 7000, 7000, step=500)
+salary = st.slider(f"Monthly Salary ({currency})", 30000, 200000, 100000, step=5000)
+food = st.slider(f"Daily Food Spend ({currency})", 500, 5000, 500, step=100)
+transport = st.slider(f"Transport Per Day ({currency})", 0, 3000, 3000, step=100)
+data_per_week = st.slider(f"Data Per Week ({currency})", 500, 7000, 7000, step=500)
 
 if st.button("Predict"):
     days = int(round(model.predict([[salary, food, transport, data_per_week / 7]])[0]))
