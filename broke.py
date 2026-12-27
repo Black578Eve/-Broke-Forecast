@@ -1,7 +1,6 @@
 import pandas as pd
 import streamlit as st
 from datetime import date, timedelta
-from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 
@@ -16,6 +15,7 @@ data = {
     'days':      [23, 28, 18, 29, 18, 22, 28, 31, 24, 31, 9, 17, 28, 25, 24, 22]
 }
 df = pd.DataFrame(data)
+df['days'] = df['salary'] / (df['food'] + df['transport'] + df['data'])
 df['data'] = df['data'] / 7
 with st.expander("See training data"):
     st.dataframe(df)
@@ -25,8 +25,8 @@ y = df['days']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-model = DecisionTreeRegressor(random_state=42)
-model.fit(X_train, y_train)
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
 
 mae = mean_absolute_error(y_test, model.predict(X_test))
 st.write("MAE:", round(mae, 2), "days")
