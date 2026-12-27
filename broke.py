@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+from sklearn.linear_model import LinearRegression
 from datetime import date, timedelta
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
